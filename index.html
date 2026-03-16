@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>MelodyHub</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app">
+
+  <!-- Sidebar -->
+  <div class="sidebar">
+    <h3>Recently Played</h3>
+    <ul id="historyList"></ul>
+    <button class="clear-btn" onclick="clearHistory()">Clear All</button>
+  </div>
+
+  <!-- Main -->
+  <div class="content">
+    <div class="header">
+      <h2>🎧 MelodyHub</h2>
+      <label for="fileInput" class="upload-btn">+ Add Songs</label>
+      <input type="file" id="fileInput" hidden multiple accept="audio/*">
+    </div>
+
+    <h3>Your Songs</h3>
+    <div id="songList" class="song-grid"></div>
+  </div>
+
+  <!-- Visualizer Panel -->
+  <div class="details">
+    <canvas id="visualizer"></canvas>
+  </div>
+
+</div>
+
+<!-- Player -->
+<footer class="player-bar">
+
+  <div class="player-left">
+    <div id="nowPlaying">No song playing</div>
+  </div>
+
+  <div class="player-center">
+
+    <div class="timeline-container">
+      <span id="currentTime">0:00</span>
+      <input type="range" id="progressBar" value="0">
+      <span id="duration">0:00</span>
+    </div>
+
+    <div class="controls">
+      <button onclick="prevSong()">⏮</button>
+      <button onclick="togglePlay()" id="playBtn">▶</button>
+      <button onclick="nextSong()">⏭</button>
+    </div>
+
+  </div>
+
+  <div class="player-right">
+    🔊
+    <input type="range" id="volumeBar" min="0" max="1" step="0.01" value="1">
+  </div>
+
+</footer>
+
+<audio id="audioPlayer"></audio>
+
+<script src="app.js"></script>
+</body>
+</html>
